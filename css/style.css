@@ -2073,6 +2073,11 @@ dialog.lightbox::backdrop {
   color: var(--gold-link);
   font-weight: 700;
 }
+/* Citation client sous le bandeau de logos (page Entreprises) */
+.refs-citation {
+  max-width: 640px;
+  margin: 40px 0 24px;
+}
 #avis .lead a {
   color: var(--gold-link);
 }
