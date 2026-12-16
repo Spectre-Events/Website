@@ -788,7 +788,7 @@ section h2::after {
 .g-avis {
   padding: 22px 24px 24px;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 16px;
   background: var(--card);
 }
 .g-avis-tete {
@@ -837,6 +837,47 @@ section h2::after {
 }
 .avis-google-seul .g-liste {
   max-width: 640px;
+}
+/* Bandeau d'avis qui défile de droite à gauche (2 avis ou plus) */
+.g-defile {
+  overflow: hidden;
+  margin: 0 -8px;
+  padding: 4px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.g-piste {
+  display: flex;
+  width: max-content;
+  animation: defile 40s linear infinite;
+}
+.g-defile:hover .g-piste {
+  animation-play-state: paused;
+}
+.g-serie {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  padding-right: 20px;
+}
+.g-serie .g-avis {
+  flex: none;
+  width: 340px;
+}
+@media (max-width: 760px) {
+  .g-serie .g-avis {
+    width: 280px;
+  }
+}
+/* Sans animation : une seule série, que l'on fait défiler au doigt */
+@media (prefers-reduced-motion: reduce) {
+  .g-piste { animation: none; }
+  .g-serie-copie, .g-copie { display: none; }
+  .g-defile {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+            mask-image: none;
+  }
 }
 
 

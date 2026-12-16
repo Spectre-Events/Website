@@ -88,12 +88,38 @@ var FICHE_GOOGLE = 'https://share.google/UIvnrle2YdtjtKtim';
     }
     liste = liste.slice(0, max);
 
+    var cartes;
+    if (liste.length > 1) {
+      // Bandeau qui défile : les avis sont répétés pour remplir les grands
+      // écrans, puis la série est doublée pour que la boucle soit continue.
+      var LARGEUR_CARTE = 360;   // largeur d'une carte + espace (px, approx.)
+      var repetitions = Math.max(1, Math.ceil(1600 / (liste.length * LARGEUR_CARTE)));
+      var serie = '';
+      for (var i = 0; i < repetitions; i++) {
+        serie += liste.map(function (a) {
+          var html = carte(a);
+          // Les copies sont ignorées par les lecteurs d'écran
+          return i ? html.replace('<article class="g-avis"', '<article class="g-avis g-copie" aria-hidden="true"') : html;
+        }).join('');
+      }
+      var duree = Math.round(liste.length * repetitions * LARGEUR_CARTE / 35); // ~35 px par seconde
+      cartes =
+        '<div class="g-defile">' +
+          '<div class="g-piste" style="animation-duration:' + duree + 's">' +
+            '<div class="g-serie">' + serie + '</div>' +
+            '<div class="g-serie g-serie-copie" aria-hidden="true">' + serie.replace(/<article class="g-avis"/g, '<article class="g-avis g-copie" aria-hidden="true"') + '</div>' +
+          '</div>' +
+        '</div>';
+    } else {
+      cartes = '<div class="g-liste">' + liste.map(carte).join('') + '</div>';
+    }
+
     bloc.innerHTML =
       '<div class="g-resume">' + LOGO_G +
         '<span class="g-resume-note">' + moyenneTexte + '</span>' + etoiles(moyenne) +
         '<span class="g-resume-total">' + total + ' avis Google</span>' +
       '</div>' +
-      '<div class="g-liste">' + liste.map(carte).join('') + '</div>' +
+      cartes +
       '<a class="btn-outline negro g-bouton" href="' + FICHE_GOOGLE + '" target="_blank" rel="noopener noreferrer">Voir nos avis sur Google</a>';
   });
 })();
