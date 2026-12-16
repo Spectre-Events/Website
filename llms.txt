@@ -45,7 +45,7 @@
 - [Accueil](https://spectre-events.fr/) : présentation de la maison, prestations, fondateurs et questions fréquentes.
 - [Sonorisation, lumière et DJ](https://spectre-events.fr/sonorisation/) : détail technique des prestations, bar à vinyles et effets scéniques.
 - [Location de matériel](https://spectre-events.fr/location/) : tarifs de location de sonorisation (120 € à 300 €) et d'éclairage (60 € à 150 €).
-- [Avis clients et références](https://spectre-events.fr/avis/) : témoignages de clients (mariages, entreprises, soirées privées) et entreprises clientes (Evecial, Boticinal, Pink Mobility).
+- [Avis clients et références](https://spectre-events.fr/avis/) : avis Google de nos clients et entreprises clientes (Evecial, Boticinal, Pink Mobility).
 - [Demande de devis](https://spectre-events.fr/contact/) : formulaire de demande de devis et coordonnées.
 
 ## Guides

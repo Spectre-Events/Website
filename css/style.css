@@ -27,7 +27,6 @@
   /* Traits et bordures */
   --line: #d9dbd0;          /* filets entre les blocs */
   --line-field: #c9cbbf;    /* bordures des champs de formulaire */
-  --line-quote: #c8cbbd;    /* filet au-dessus des avis */
   --line-contact: #bfc2b5;  /* soulignement des liens de contact */
 
   /* Dorés (accents) */
@@ -743,34 +742,101 @@ section h2::after {
 #avis h2::after {
   background: var(--gold);
 }
-.avis {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  column-gap: clamp(24px, 5vw, 64px);
-  row-gap: 28px;
+/* Avis Google (contenu généré par js/avis-google.js) */
+.avis-google {
   margin-top: 42px;
 }
-blockquote {
-  margin: 0;
-  padding: 22px 0 0 18px;
-  border-top: 1px solid var(--line-quote);
-  border-left: 3px solid var(--gold);
+.g-logo {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.g-resume {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 26px;
   color: var(--ink);
-  font-size: clamp(1rem, 1.6vw, 1.25rem);
-  font-weight: 500;
+}
+.g-resume .g-logo {
+  width: 22px;
+  height: 22px;
+}
+.g-resume-note {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.g-resume-total {
+  color: var(--mute);
+  font-size: .9rem;
+}
+.g-etoiles {
+  color: #f4b400;
+  font-size: 1rem;
+  letter-spacing: .08em;
+}
+.g-etoiles-vides {
+  color: var(--line-field);
+}
+.g-liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+}
+.g-avis {
+  padding: 22px 24px 24px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--card);
+}
+.g-avis-tete {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.g-initiale {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--paper);
+  font-weight: 700;
+}
+.g-auteur {
+  display: grid;
+  gap: 2px;
+  color: var(--ink);
+  font-size: .95rem;
+}
+.g-source {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mute);
+  font-size: .78rem;
+}
+.g-source .g-logo {
+  width: 13px;
+  height: 13px;
+}
+.g-avis p {
+  margin: 10px 0 0;
+  color: var(--ink);
+  font-size: 1rem;
   line-height: 1.6;
 }
-.stars {
-  display: block;
-  margin-bottom: 12px;
-  color: var(--gold);
-  font-size: .8rem;
-  letter-spacing: .12em;
+.btn-outline.g-bouton {
+  max-width: none;
+  margin-top: 28px;
 }
-blockquote footer {
-  margin-top: 15px;
-  color: var(--mute);
-  font: 400 .78rem/1.5 "DM Sans", sans-serif;
+.avis-google-seul .g-liste {
+  max-width: 640px;
 }
 
 
@@ -1367,7 +1433,7 @@ header.top nav a.nav-cta:hover {
 @media (max-width: 760px) {
 
   /* Les grilles passent sur une seule colonne */
-  .evts, .packs, .avis, .contact .wrap, form {
+  .evts, .packs, .contact .wrap, form {
     grid-template-columns: 1fr;
   }
 
@@ -1582,9 +1648,6 @@ header.top nav a.nav-cta:hover {
   }
 
   /* Avis et contact */
-  .avis {
-    row-gap: 24px;
-  }
   .contact .wrap {
     gap: 32px;
   }
@@ -2068,18 +2131,6 @@ dialog.lightbox::backdrop {
   height: 34px;
   width: auto;
   filter: grayscale(1);
-}
-.refs-google a {
-  color: var(--gold-link);
-  font-weight: 700;
-}
-/* Citation client sous le bandeau de logos (page Entreprises) */
-.refs-citation {
-  max-width: 640px;
-  margin: 40px 0 24px;
-}
-#avis .lead a {
-  color: var(--gold-link);
 }
 
 /* Bandeau de logos qui défile (page Entreprises) */

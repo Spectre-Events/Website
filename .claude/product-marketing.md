@@ -71,7 +71,7 @@ Ce fichier est dans `.claude/` : il n'est ni déployé (exclu dans `deploy.yml`)
 
 ## Customer Language
 **Problème (verbatim à collecter) :** « on veut une vraie soirée », « que tout le monde entende le discours du président », « pas le temps de tout gérer ».
-**Solution (verbatim existant) :** « Grâce à votre implication, cet événement a été un véritable succès ! » — Emma, soirée corporate.
+**Solution (verbatim existant, avis Google) :** « Super presta à Troyes pour notre congrès annuel, 250 personnes qui ont dansé jusqu'à la fermeture au son de Maxime, à l'écoute, arrangeant et professionnel. Je recommande ! » — Edmond Chénel.
 **Words to use :** clé en main, un seul interlocuteur, devis poste par poste, sous 24 h, discret, élégant, prises de parole, cohésion.
 **Words to avoid :** « pas cher », « fiesta », superlatifs non prouvés, notes chiffrées non vérifiables.
 
@@ -84,7 +84,7 @@ LinkedIn : même voix, un peu plus personnelle (« je »), coulisses et chiffres
 ## Proof Points
 - 120+ événements réalisés ; une soirée de 5 000 personnes sonorisée avec partenaires.
 - Références entreprises : Evecial, Boticinal, Pink Mobility.
-- Témoignage corporate : Emma — « Grâce à votre implication, cet événement a été un véritable succès ! »
+- Témoignage corporate (avis Google) : Edmond Chénel — congrès annuel à Troyes, 250 personnes. Seuls les avis publiés sur la fiche Google sont affichés sur le site (source : js/avis-google.js).
 - À obtenir : 2–3 témoignages entreprises nommés (prénom, fonction, société) + 1 mini étude de cas chiffrée.
 
 ## Goals
