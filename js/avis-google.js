@@ -10,14 +10,21 @@
      - note      : nombre d'étoiles (1 à 5)
      - date      : mois de publication, ex. « décembre 2026 »
      - texte     : texte de l'avis, mot pour mot
-     - categorie : "entreprise", "mariage" ou "privee" (sert à mettre en avant
-                   le bon avis sur chaque page)
+     - categorie : "entreprise", "mariage", "privee", ou '' si inconnue (sert à
+                   mettre en avant le bon avis sur chaque page)
 
    La note moyenne et le nombre d'avis sont calculés automatiquement.
    Penser à changer le ?v= de avis-google.js dans les pages après modification.
    ========================================================================== */
 
 var AVIS_GOOGLE = [
+  {
+    nom: 'Gaspard Ollier',
+    note: 5,
+    date: 'décembre 2026',
+    texte: 'Super dj ! Installation propre et qualitative. Je recommande.',
+    categorie: ''
+  },
   {
     nom: 'Krystel Joinet',
     note: 5,
@@ -58,16 +65,19 @@ var FICHE_GOOGLE = 'https://share.google/UIvnrle2YdtjtKtim';
       '★★★★★'.slice(0, plein) + '<span class="g-etoiles-vides">' + '★★★★★'.slice(plein) + '</span></span>';
   }
 
-  function carte(a) {
-    return '<article class="g-avis">' +
-      '<header class="g-avis-tete">' +
+  // Chaque carte est un lien vers la fiche Google. Les copies du bandeau
+  // (copie = true) sont ignorées par les lecteurs d'écran et la touche Tab.
+  function carte(a, copie) {
+    return '<a class="g-avis" href="' + FICHE_GOOGLE + '" target="_blank" rel="noopener noreferrer"' +
+      (copie ? ' aria-hidden="true" tabindex="-1"' : ' aria-label="Avis de ' + echapper(a.nom) + ' sur Google"') + '>' +
+      '<span class="g-avis-tete">' +
         '<span class="g-initiale" aria-hidden="true">' + echapper(a.nom.charAt(0)) + '</span>' +
         '<span class="g-auteur"><strong>' + echapper(a.nom) + '</strong>' +
         '<span class="g-source">' + LOGO_G + 'Avis Google · ' + echapper(a.date) + '</span></span>' +
-      '</header>' +
+      '</span>' +
       etoiles(a.note) +
-      '<p>' + echapper(a.texte) + '</p>' +
-    '</article>';
+      '<span class="g-texte">' + echapper(a.texte) + '</span>' +
+    '</a>';
   }
 
   var total = AVIS_GOOGLE.length;
@@ -94,24 +104,23 @@ var FICHE_GOOGLE = 'https://share.google/UIvnrle2YdtjtKtim';
       // écrans, puis la série est doublée pour que la boucle soit continue.
       var LARGEUR_CARTE = 360;   // largeur d'une carte + espace (px, approx.)
       var repetitions = Math.max(1, Math.ceil(1600 / (liste.length * LARGEUR_CARTE)));
-      var serie = '';
+      var serie = '', serieCopie = '';
       for (var i = 0; i < repetitions; i++) {
-        serie += liste.map(function (a) {
-          var html = carte(a);
-          // Les copies sont ignorées par les lecteurs d'écran
-          return i ? html.replace('<article class="g-avis"', '<article class="g-avis g-copie" aria-hidden="true"') : html;
-        }).join('');
+        liste.forEach(function (a) {
+          serie += i ? carte(a, true).replace('class="g-avis"', 'class="g-avis g-copie"') : carte(a);
+          serieCopie += carte(a, true);
+        });
       }
       var duree = Math.round(liste.length * repetitions * LARGEUR_CARTE / 35); // ~35 px par seconde
       cartes =
         '<div class="g-defile">' +
           '<div class="g-piste" style="animation-duration:' + duree + 's">' +
             '<div class="g-serie">' + serie + '</div>' +
-            '<div class="g-serie g-serie-copie" aria-hidden="true">' + serie.replace(/<article class="g-avis"/g, '<article class="g-avis g-copie" aria-hidden="true"') + '</div>' +
+            '<div class="g-serie g-serie-copie" aria-hidden="true">' + serieCopie + '</div>' +
           '</div>' +
         '</div>';
     } else {
-      cartes = '<div class="g-liste">' + liste.map(carte).join('') + '</div>';
+      cartes = '<div class="g-liste">' + liste.map(function (a) { return carte(a); }).join('') + '</div>';
     }
 
     bloc.innerHTML =

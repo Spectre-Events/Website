@@ -786,10 +786,19 @@ section h2::after {
   gap: 20px;
 }
 .g-avis {
+  display: block;
   padding: 22px 24px 24px;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.g-avis:hover,
+.g-avis:focus-visible {
+  border-color: var(--gold);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .07);
 }
 .g-avis-tete {
   display: flex;
@@ -825,7 +834,8 @@ section h2::after {
   width: 13px;
   height: 13px;
 }
-.g-avis p {
+.g-texte {
+  display: block;
   margin: 10px 0 0;
   color: var(--ink);
   font-size: 1rem;
