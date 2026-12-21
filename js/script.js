@@ -261,3 +261,18 @@ if (formulaire) {
     }
   });
 }
+
+// 5) Photos de section (page borne photo) : la photo n'est peinte en fond du
+// cadre (--photo, voir .photo-section dans style.css) qu'une fois l'image
+// chargée. Le fond reprend l'image déjà en cache, sans second téléchargement,
+// et le chargement différé (loading="lazy") de l'image reste effectif.
+document.querySelectorAll('.photo-section img').forEach(img => {
+  const peindreFond = () => {
+    img.closest('.photo-section').style.setProperty('--photo', 'url("' + (img.currentSrc || img.src) + '")');
+  };
+  if (img.complete && img.naturalWidth) {
+    peindreFond();
+  } else {
+    img.addEventListener('load', peindreFond, { once: true });
+  }
+});
