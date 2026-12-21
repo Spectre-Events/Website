@@ -853,12 +853,14 @@ section h2::after {
   overflow: hidden;
   margin: 0 -8px;
   padding: 4px 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
-          mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  /* À gauche, le fondu tient dans la marge : l'avis au repos reste net */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8px, #000 calc(100% - 40px), transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8px, #000 calc(100% - 40px), transparent);
 }
 .g-piste {
   display: flex;
-  padding-left: 48px;
+  /* L'avis au repos s'aligne sur le titre ; le précédent sort entièrement du cadre */
+  padding-left: 8px;
   width: max-content;
   transition: transform .8s cubic-bezier(.65, 0, .35, 1);
 }
@@ -2460,5 +2462,94 @@ dialog.lightbox::backdrop {
   }
   body:has(.appel-fixe) {
     padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Borne photo : photo à côté du contenu d'une section */
+.avec-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+  margin-top: 36px;
+}
+.avec-photo.photo-droite {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+}
+.avec-photo .atouts {
+  display: block;
+  margin-top: 0;
+  counter-reset: idee;
+}
+/* Les idées s'enchaînent les unes sous les autres, sans cases */
+.avec-photo .atout {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: 18px;
+  padding: 0;
+  border: 0;
+  counter-increment: idee;
+}
+.avec-photo .atout + .atout {
+  margin-top: 34px;
+}
+.avec-photo .atout::before {
+  content: counter(idee, decimal-leading-zero);
+  grid-row: 1 / 3;
+  padding-top: 3px;
+  color: var(--gold);
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.avec-photo .atout h3 {
+  margin-bottom: 8px;
+  font-size: 1.3rem;
+}
+.avec-photo .atout p {
+  max-width: 58ch;
+}
+.avec-photo .faq {
+  margin-top: 0;
+}
+.photo-section {
+  position: sticky;
+  top: 104px;
+  margin: 0;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 16px;
+  /* La même photo est peinte en fond du cadre : si le navigateur découvre
+     une fine bande pendant le défilement, on voit la photo, pas la page */
+  background: var(--photo) center / cover no-repeat;
+  box-shadow: 0 2px 6px rgba(30, 28, 36, .1), 0 14px 32px rgba(30, 28, 36, .14);
+}
+/* La photo est zoomée : elle dépasse de 6 % de chaque côté du cadre
+   arrondi, qui la rogne. Aucun liseré ne peut apparaître au défilement. */
+.photo-section img {
+  position: absolute;
+  top: -6%;
+  left: -6%;
+  display: block;
+  width: 112%;
+  height: 112%;
+  max-width: none;
+  object-fit: cover;
+}
+@media (max-width: 900px) {
+  .avec-photo,
+  .avec-photo.photo-droite {
+    grid-template-columns: 1fr;
+  }
+  .photo-section {
+    position: relative;
+    top: 0;
+    aspect-ratio: 4 / 3;
+  }
+}
+@media (max-width: 560px) {
+  .avec-photo .atout {
+    grid-template-columns: 34px 1fr;
+    column-gap: 10px;
   }
 }
