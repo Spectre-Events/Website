@@ -25,7 +25,7 @@
 <!-- Feuille de style du site -->
 <link rel="preload" href="../fonts/dm-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../images/photographie/photobooth.webp" as="image" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="../css/style.css?v=20261221r">
+<link rel="stylesheet" href="../css/style.css?v=20261221s">
 
 <!-- Favicons -->
 <link rel="icon" href="../images/favicon-32x32.png" sizes="32x32" type="image/png">
@@ -216,38 +216,48 @@
       <p>Dès 400 €, une borne photo au design soigné, fabriquée à la main en France : cadres à vos couleurs, impressions illimitées et galerie en ligne livrée dès le lendemain.</p>
     </div>
 
-    <!-- Formulaire court : les réponses sont reprises dans le formulaire de devis complet (js/script.js) -->
-    <form id="f-rapide" class="form-rapide" action="../contact/" aria-labelledby="titre-reserver">
-      <p class="form-rapide-titre" id="titre-reserver">Votre devis photobooth</p>
-      <!-- La demande porte sur la borne photo -->
+    <!-- Formulaire court : envoyé directement en une étape (js/script.js, partie 3 bis) -->
+    <form id="f-dispo" class="form-rapide" novalidate aria-labelledby="titre-reserver">
+      <p class="form-rapide-titre" id="titre-reserver">Vérifiez la disponibilité de la borne</p>
       <input type="hidden" name="opt" value="Photobooth">
+      <input type="text" name="site_web" class="pot" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <label>Date de l'événement
-        <input name="date" type="date">
+        <input name="date" type="date" required aria-describedby="e-date">
+        <span class="err" id="e-date"></span>
       </label>
 
       <label>Ville ou lieu
-        <input name="lieu" placeholder="Ex. Paris 8e">
+        <input name="lieu" required placeholder="Ex. Paris 8e" autocomplete="address-level2" aria-describedby="e-lieu">
+        <span class="err" id="e-lieu"></span>
       </label>
 
-      <label class="full">Type d'événement
-        <select name="type">
-          <option value="">Choisir…</option>
-          <option>Mariage</option>
-          <option>Soirée d'entreprise</option>
-          <option>Anniversaire</option>
-          <option>Événement privé</option>
-          <option>Autre</option>
-        </select>
+      <label class="full">Votre nom
+        <input name="nom" required autocomplete="name" placeholder="Prénom et nom" aria-describedby="e-nom">
+        <span class="err" id="e-nom"></span>
       </label>
 
-      <label class="full">Votre e-mail
-        <input name="mail" type="email" autocomplete="email" placeholder="nom@exemple.fr">
+      <label>Votre e-mail
+        <input name="mail" type="email" required autocomplete="email" placeholder="nom@exemple.fr" aria-describedby="e-mail">
+        <span class="err" id="e-mail"></span>
+      </label>
+
+      <label><span>Téléphone <span class="facultatif">(facultatif)</span></span>
+        <input name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 00 00 00 00">
       </label>
 
       <div class="full">
-        <button class="btn" type="submit">Continuer ma demande</button>
-        <p class="rgpd">Encore quelques précisions à l'étape suivante, puis votre devis sous 24 h, sans engagement.</p>
+        <button class="btn" type="submit">Vérifier la disponibilité</button>
+        <p class="rgpd">Vos données sont utilisées uniquement pour vous répondre. <a href="../mentions-legales/">Confidentialité</a></p>
+      </div>
+      <p class="ok full" id="ok-dispo" aria-live="polite"></p>
+
+      <div class="merci full" hidden role="status">
+        <p class="merci-titre">Merci, c'est bien reçu.</p>
+        <p>Nous vous recontactons au plus vite !</p>
+        <p><strong>Pressé ?</strong> Écrivez-nous directement :</p>
+        <a class="btn" href="https://wa.me/33681334283?text=Bonjour%2C%20je%20viens%20de%20faire%20une%20demande%20pour%20la%20borne%20photo." target="_blank" rel="noopener noreferrer">Continuer sur WhatsApp</a>
+        <a class="lien-precis" href="../contact/?opt=Photobooth">Préciser ma demande (facultatif)</a>
       </div>
     </form>
   </div>
@@ -409,7 +419,7 @@
 
 <!-- Scripts JavaScript natifs -->
 <script src="../js/header.js?v=20261123"></script>
-<script src="../js/script.js?v=20261221b"></script>
+<script src="../js/script.js?v=20261221c"></script>
 <script src="../js/sous-menu.js?v=20261123"></script>
 <script src="../js/lightbox.js?v=20261123"></script>
 <script src="../js/avis-google.js?v=20261221c"></script>

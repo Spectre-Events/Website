@@ -2436,6 +2436,56 @@ dialog.lightbox::backdrop {
   width: 100%;
   max-width: none;
 }
+/* Champ piège anti-robots, erreurs sous les champs et message de remerciement */
+.form-rapide .pot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.form-rapide .err {
+  display: block;
+  margin-top: 4px;
+  color: #b3261e;
+  font-size: .78rem;
+  font-weight: 400;
+}
+.form-rapide .err:empty {
+  display: none;
+}
+.form-rapide [aria-invalid="true"] {
+  border-color: #b3261e;
+  box-shadow: 0 0 0 1px #b3261e;
+}
+.hero .form-rapide .rgpd {
+  text-align: center;
+}
+.form-rapide .merci {
+  display: grid;
+  gap: 12px;
+}
+.form-rapide .merci[hidden] {
+  display: none;
+}
+.hero .form-rapide .merci-titre {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.form-rapide .lien-precis {
+  color: var(--mute);
+  font-size: .85rem;
+  text-align: center;
+}
+@media (max-width: 560px) {
+  .form-rapide {
+    grid-template-columns: 1fr;
+  }
+  .form-rapide label {
+    grid-column: 1 / -1;
+  }
+}
 
 /* Bouton d'appel : visible seulement sur mobile, fixé en bas de l'écran */
 .appel-fixe {

@@ -143,24 +143,118 @@ if (formulaire && new URLSearchParams(location.search).get('type') === 'entrepri
   if (champMsg && msgParam) champMsg.value = msgParam;
 })();
 
-// 3 bis) Formulaire court (page borne photo) : les réponses sont gardées dans
-// sessionStorage, puis le formulaire de devis complet s'ouvre déjà rempli
-const formulaireRapide = document.getElementById('f-rapide');
-if (formulaireRapide) {
-  formulaireRapide.addEventListener('submit', function (e) {
-    e.preventDefault();
-    const d = new FormData(formulaireRapide);
-    const reponses = { origine: 'photobooth', opt: d.get('opt') || 'Photobooth' };
-    ['date', 'lieu', 'type', 'mail'].forEach(cle => {
-      const valeur = (d.get(cle) || '').trim();
-      if (valeur) reponses[cle] = valeur;
-    });
-    try {
-      sessionStorage.setItem('spectre_config_prefill', JSON.stringify(reponses));
-    } catch (err) {
-      // Stockage indisponible : le formulaire complet s'ouvre vide
+// 3 bis) Formulaire court (page borne photo) : envoyé directement en une étape.
+// Erreurs expliquées sous chaque champ, réponses gardées en cas de rechargement,
+// piège anti-robots (champ caché + envoi trop rapide), remerciement sur place.
+const formulaireDispo = document.getElementById('f-dispo');
+if (formulaireDispo) {
+  const ouverture = Date.now();
+  const statut = document.getElementById('ok-dispo');
+  const champs = formulaireDispo.querySelectorAll('input[required], input[name="tel"]');
+  const erreurs = {
+    date: 'Indiquez la date, même approximative.',
+    lieu: 'Indiquez la ville pour estimer la livraison.',
+    nom: 'Indiquez votre nom.',
+    mail: 'Vérifiez l\'adresse e-mail (exemple : nom@exemple.fr).'
+  };
+
+  const verifier = function (champ) {
+    if (!champ.required) return true;
+    const valeur = champ.value.trim();
+    let valide = valeur !== '';
+    if (valide && champ.type === 'email') {
+      valide = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(valeur);
     }
-    location.href = formulaireRapide.getAttribute('action');
+    champ.setAttribute('aria-invalid', valide ? 'false' : 'true');
+    const zone = document.getElementById('e-' + champ.name);
+    if (zone) zone.textContent = valide ? '' : erreurs[champ.name];
+    return valide;
+  };
+
+  champs.forEach(function (champ) {
+    try {
+      const garde = sessionStorage.getItem('spectre_dispo_' + champ.name);
+      if (garde && !champ.value) champ.value = garde;
+    } catch (err) { /* stockage indisponible */ }
+    champ.addEventListener('blur', function () { if (champ.value) verifier(champ); });
+    champ.addEventListener('input', function () {
+      if (champ.getAttribute('aria-invalid') === 'true') verifier(champ);
+      try { sessionStorage.setItem('spectre_dispo_' + champ.name, champ.value); } catch (err) { /* ignoré */ }
+    });
+  });
+
+  const afficherMerci = function () {
+    Array.prototype.forEach.call(formulaireDispo.children, function (el) {
+      if (!el.classList.contains('merci') && el.tagName !== 'INPUT') el.style.display = 'none';
+    });
+    formulaireDispo.querySelector('.merci').hidden = false;
+  };
+
+  formulaireDispo.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    let premier = null;
+    formulaireDispo.querySelectorAll('input[required]').forEach(function (champ) {
+      if (!verifier(champ) && !premier) premier = champ;
+    });
+    if (premier) { premier.focus(); return; }
+
+    const d = new FormData(formulaireDispo);
+    // Robot probable : champ caché rempli ou envoi en moins de 3 secondes
+    if (d.get('site_web') || Date.now() - ouverture < 3000) { afficherMerci(); return; }
+
+    let pageOrigine = location.pathname;
+    let provenance = 'Accès direct';
+    try {
+      pageOrigine = sessionStorage.getItem('spectre_landing') || location.pathname;
+      provenance = [sessionStorage.getItem('spectre_utm'), sessionStorage.getItem('spectre_referrer')].filter(Boolean).join(' | ') || 'Accès direct';
+    } catch (err) { /* ignoré */ }
+
+    const donnees = {
+      access_key: '4581c5c5-a3e4-44a5-bcfe-c6339e5970b7',
+      subject: 'Nouvelle demande : Borne photo — disponibilité',
+      from_name: 'Spectre Events — Formulaire Web',
+      replyto: d.get('mail'),
+      'Nom': (d.get('nom') || '').trim(),
+      'E-mail': (d.get('mail') || '').trim(),
+      'Téléphone': (d.get('tel') || '').trim() || 'Non précisé',
+      'Date': d.get('date') || 'Non précisée',
+      'Lieu': (d.get('lieu') || '').trim(),
+      'Options souhaitées': 'Photobooth',
+      'Page d\'entrée': pageOrigine,
+      'Source / UTM': provenance
+    };
+
+    const bouton = formulaireDispo.querySelector('button[type="submit"]');
+    bouton.disabled = true;
+    bouton.textContent = 'Envoi en cours…';
+    statut.className = 'ok full';
+    statut.textContent = '';
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
+    try {
+      const reponse = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(donnees),
+        signal: controller.signal
+      });
+      clearTimeout(timeoutId);
+      const resultat = await reponse.json();
+      if (!resultat.success) throw new Error(resultat.message || 'Erreur');
+      try { champs.forEach(function (c) { sessionStorage.removeItem('spectre_dispo_' + c.name); }); } catch (err) { /* ignoré */ }
+      afficherMerci();
+      // Conversion Google Ads « Envoi de formulaire de lead » (voir js/consentement.js)
+      if (typeof window.gtag_report_conversion === 'function') {
+        window.gtag_report_conversion();
+      }
+    } catch (erreur) {
+      statut.className = 'ok full erreur';
+      statut.textContent = 'L\'envoi n\'a pas abouti. Réessayez, ou écrivez-nous à contact@spectre-events.fr ou au 06 81 33 42 83.';
+    } finally {
+      bouton.disabled = false;
+      bouton.textContent = 'Vérifier la disponibilité';
+    }
   });
 }
 
