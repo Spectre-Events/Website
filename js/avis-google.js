@@ -41,7 +41,7 @@ var AVIS_GOOGLE = [
   }
 ];
 
-var FICHE_GOOGLE = 'https://www.google.com/maps/place/?q=place_id:ChIJ16v4zBpXi28R6C7uoahoFl0';
+var FICHE_GOOGLE = 'https://www.google.com/maps/search/?api=1&query=Spectre%20Events&query_place_id=ChIJ16v4zBpXi28R6C7uoahoFl0';
 
 
 /* ---- Affichage (pas besoin de modifier la suite) ------------------------ */

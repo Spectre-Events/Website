@@ -965,6 +965,21 @@ textarea {
   min-height: 120px;
   resize: vertical;
 }
+/* Sur iPhone, le champ date a une largeur propre qui déborde de la grille :
+   on lui retire son style natif et on autorise la colonne à rétrécir */
+form label {
+  min-width: 0;
+}
+input[type="date"] {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  -webkit-appearance: none;
+          appearance: none;
+}
+input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
+}
 fieldset {
   margin: 0;
   padding: 12px 16px;
@@ -2431,8 +2446,8 @@ dialog.lightbox::backdrop {
     grid-template-columns: 1fr;
     grid-template-areas:
       "titre"
-      "form"
-      "texte";
+      "texte"
+      "form";
     grid-template-rows: auto;
   }
   .form-rapide {
