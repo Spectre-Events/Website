@@ -2612,6 +2612,26 @@ dialog.lightbox::backdrop {
   max-width: none;
   object-fit: cover;
 }
+/* Pendant que le texte défile à côté, la photo glisse doucement vers le haut
+   et se rapproche un peu. L'effet suit le défilement de la section (sans
+   minuterie) ; les navigateurs qui ne le gèrent pas gardent la photo fixe. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .avec-photo {
+      view-timeline-name: --defile-photo;
+    }
+    .photo-section img {
+      animation: photo-derive linear both;
+      animation-timeline: --defile-photo;
+      animation-range: cover 10% cover 90%;
+      will-change: transform;
+    }
+  }
+}
+@keyframes photo-derive {
+  from { transform: translateY(4%) scale(1); }
+  to   { transform: translateY(-4%) scale(1.07); }
+}
 @media (max-width: 900px) {
   .avec-photo,
   .avec-photo.photo-droite {
