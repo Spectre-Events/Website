@@ -848,7 +848,7 @@ section h2::after {
 .avis-google-seul .g-liste {
   max-width: 640px;
 }
-/* Bandeau d'avis qui défile de droite à gauche (2 avis ou plus) */
+/* Bandeau d'avis qui avance d'un avis à la fois, de droite à gauche (2 avis ou plus) */
 .g-defile {
   overflow: hidden;
   margin: 0 -8px;
@@ -859,10 +859,7 @@ section h2::after {
 .g-piste {
   display: flex;
   width: max-content;
-  animation: defile 40s linear infinite;
-}
-.g-defile:hover .g-piste {
-  animation-play-state: paused;
+  transition: transform .8s cubic-bezier(.65, 0, .35, 1);
 }
 .g-serie {
   display: flex;
@@ -881,7 +878,7 @@ section h2::after {
 }
 /* Sans animation : une seule série, que l'on fait défiler au doigt */
 @media (prefers-reduced-motion: reduce) {
-  .g-piste { animation: none; }
+  .g-piste { transition: none; }
   .g-serie-copie, .g-copie { display: none; }
   .g-defile {
     overflow-x: auto;

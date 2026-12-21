@@ -100,8 +100,9 @@ var FICHE_GOOGLE = 'https://share.google/UIvnrle2YdtjtKtim';
 
     var cartes;
     if (liste.length > 1) {
-      // Bandeau qui défile : les avis sont répétés pour remplir les grands
-      // écrans, puis la série est doublée pour que la boucle soit continue.
+      // Bandeau qui avance d'un avis à la fois : les avis sont répétés pour
+      // remplir les grands écrans, puis la série est doublée pour que la
+      // boucle reprenne sans saut.
       var LARGEUR_CARTE = 360;   // largeur d'une carte + espace (px, approx.)
       var repetitions = Math.max(1, Math.ceil(1600 / (liste.length * LARGEUR_CARTE)));
       var serie = '', serieCopie = '';
@@ -111,10 +112,9 @@ var FICHE_GOOGLE = 'https://share.google/UIvnrle2YdtjtKtim';
           serieCopie += carte(a, true);
         });
       }
-      var duree = Math.round(liste.length * repetitions * LARGEUR_CARTE / 35); // ~35 px par seconde
       cartes =
         '<div class="g-defile">' +
-          '<div class="g-piste" style="animation-duration:' + duree + 's">' +
+          '<div class="g-piste">' +
             '<div class="g-serie">' + serie + '</div>' +
             '<div class="g-serie g-serie-copie" aria-hidden="true">' + serieCopie + '</div>' +
           '</div>' +
@@ -130,5 +130,39 @@ var FICHE_GOOGLE = 'https://share.google/UIvnrle2YdtjtKtim';
       '</div>' +
       cartes +
       '<a class="btn-outline negro g-bouton" href="' + FICHE_GOOGLE + '" target="_blank" rel="noopener noreferrer">Voir nos avis sur Google</a>';
+
+    if (liste.length > 1) defiler(bloc, liste.length);
   });
+
+  // Fait avancer le bandeau d'une carte toutes les PAUSE millisecondes.
+  // Après autant de pas qu'il y a d'avis différents, la position est
+  // identique au départ : on y revient sans animation, invisible à l'œil.
+  function defiler(bloc, nbAvis) {
+    var PAUSE = 4000;
+    var zone = bloc.querySelector('.g-defile');
+    var piste = bloc.querySelector('.g-piste');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var position = 0, survol = false;
+    function pas() {
+      var c = piste.querySelectorAll('.g-avis');
+      return c[1].offsetLeft - c[0].offsetLeft;   // largeur d'une carte + espace
+    }
+    function avancer() {
+      if (survol || document.hidden) return;
+      position++;
+      piste.style.transition = '';
+      piste.style.transform = 'translateX(' + (-position * pas()) + 'px)';
+    }
+    piste.addEventListener('transitionend', function () {
+      if (position >= nbAvis) {
+        position = 0;
+        piste.style.transition = 'none';
+        piste.style.transform = 'translateX(0)';
+      }
+    });
+    zone.addEventListener('mouseenter', function () { survol = true; });
+    zone.addEventListener('mouseleave', function () { survol = false; });
+    setInterval(avancer, PAUSE);
+  }
 })();
