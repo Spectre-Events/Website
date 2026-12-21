@@ -537,7 +537,7 @@ section h2::after {
 .evts.evts-4 {
   grid-template-columns: repeat(4, 1fr);
 }
-@media (max-width: 1100px) {
+@media (max-width: 900px) {
   .evts.evts-4 {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -2562,5 +2562,24 @@ dialog.lightbox::backdrop {
   .avec-photo .atout {
     grid-template-columns: 34px 1fr;
     column-gap: 10px;
+  }
+}
+
+/* Accueil : photo des fondateurs sous le titre, à côté du récit */
+.recit-photo {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 30%;
+  margin-top: 36px;
+  border-radius: 16px;
+  box-shadow: 0 2px 6px rgba(30, 28, 36, .1), 0 14px 32px rgba(30, 28, 36, .14);
+}
+@media (max-width: 900px) {
+  .recit-photo {
+    margin: 24px 0 28px;
   }
 }
