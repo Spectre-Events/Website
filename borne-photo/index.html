@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Consentement cookies et Google Tag Manager (chargé seulement après accord) -->
 <script src="/js/consentement.js?v=20261123c"></script>
-<meta name="description" content="Location de photobooth vintage dès 400 € à Paris et en Île-de-France : borne photo livrée et installée, tirages illimités toute la soirée, cadre personnalisé, photos numériques envoyées le lendemain.">
+<meta name="description" content="Location de photobooth vintage dès 400 € à Paris et en Île-de-France : borne photo design fabriquée en France, impressions illimitées toute la soirée, cadres personnalisés, galerie en ligne le lendemain.">
 <meta name="author" content="Maxime & Andéol — Spectre Events">
 <title>Location photobooth vintage dès 400 € – Île-de-France | Spectre Events</title>
 
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://spectre-events.fr/borne-photo/">
 <meta property="og:title" content="Location photobooth vintage dès 400 € – Île-de-France">
-<meta property="og:description" content="Photobooth au look vintage livré et installé pour votre mariage, soirée d'entreprise ou anniversaire : tirages illimités toute la soirée, cadre personnalisé, photos numériques le lendemain.">
+<meta property="og:description" content="Photobooth vintage design, fabriqué en France par des artisans, pour votre mariage, soirée d'entreprise ou anniversaire : impressions illimitées, cadres personnalisés, galerie en ligne le lendemain.">
 <meta property="og:image" content="https://spectre-events.fr/images/photographie/photobooth.webp">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Spectre Events">
@@ -44,12 +44,12 @@
     "email": "contact@spectre-events.fr"
   },
   "areaServed": ["Paris", "Île-de-France"],
-  "description": "Photobooth (borne photo, photomaton) au look vintage livré et installé pour les mariages, soirées d'entreprise et anniversaires : tirages illimités toute la soirée sur papier photo, cadre personnalisé et galerie numérique envoyée le lendemain.",
+  "description": "Location de photobooth (borne photo, photomaton) vintage et design, fabriqué en France par des artisans avec des matériaux haut de gamme, pour les mariages, soirées d'entreprise et anniversaires : impressions illimitées toute la soirée sur papier photo, cadres personnalisés et galerie en ligne le lendemain. Livraison et installation en supplément, selon le lieu.",
   "offers": {
     "@type": "Offer",
     "price": "400",
     "priceCurrency": "EUR",
-    "description": "Location de photobooth vintage livré et installé en Île-de-France, présent toute la soirée, tirages illimités, à partir de 400 €"
+    "description": "Location de photobooth vintage à partir de 400 € : borne présente toute la soirée, impressions illimitées, cadres personnalisés et galerie en ligne. Livraison et installation en supplément."
   }
 }
 </script>
@@ -63,7 +63,7 @@
       "name": "Combien de temps dure la location du photobooth ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Le photobooth reste à disposition de vos invités toute la soirée, sans décompte d'heures. Nous l'installons avant l'arrivée des invités et le reprenons à la fin de l'événement."
+        "text": "Le photobooth reste à disposition de vos invités toute la soirée, sans décompte d'heures."
       }
     },
     {
@@ -108,10 +108,10 @@
     },
     {
       "@type": "Question",
-      "name": "Livrez-vous le photobooth en dehors de l'Île-de-France ?",
+      "name": "La livraison et l'installation sont-elles comprises ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Oui. La livraison, l'installation et la reprise sont comprises à Paris et en Île-de-France. Au-delà, des frais de déplacement s'ajoutent selon la distance : ils sont indiqués clairement sur le devis."
+        "text": "Non. Le tarif à partir de 400 € couvre la location de la borne, les impressions illimitées, les cadres personnalisés et la galerie en ligne. La livraison, l'installation et la reprise s'ajoutent selon le lieu de l'événement, à Paris, en Île-de-France comme ailleurs en France : leur montant est indiqué clairement sur le devis."
       }
     },
     {
@@ -185,25 +185,21 @@
     <h1>Location photobooth &amp; borne photo vintage en Île-de-France</h1>
     <div class="hero-intro">
       <p>Photobooth, photomaton, borne photo : tous ces noms désignent la même chose. Chez Spectre Events, nous en louons plusieurs, au look vintage et élégant, pour les mariages, les soirées d'entreprise et les anniversaires à Paris et en Île-de-France.</p>
-      <p>À partir de 400 €, le photobooth est livré, installé et présent toute la soirée. Les tirages sont illimités et imprimés sur place, et vous recevez toutes les photos numériques le lendemain.</p>
+      <p>À partir de 400 €, une borne photo design, fabriquée en France par des artisans avec des matériaux haut de gamme : impressions illimitées toute la soirée, cadres personnalisés et galerie en ligne dès le lendemain.</p>
     </div>
 
-    <!-- Formulaire court : vérifier la disponibilité -->
-    <form id="f" class="form-rapide" aria-labelledby="titre-reserver">
-      <p class="form-rapide-titre" id="titre-reserver">Vérifier ma date</p>
-      <!-- Piège anti-robots invisible -->
-      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <!-- Formulaire court : les réponses sont reprises dans le formulaire de devis complet (js/script.js) -->
+    <form id="f-rapide" class="form-rapide" action="../contact/" aria-labelledby="titre-reserver">
+      <p class="form-rapide-titre" id="titre-reserver">Votre devis photobooth</p>
       <!-- La demande porte sur la borne photo -->
-      <input type="hidden" name="opt" value="Photobooth vintage (à partir de 400 €)">
-      <!-- Indique dans l'objet du mail que la demande vient de la page borne photo -->
-      <input type="hidden" name="demande" value="Photobooth">
+      <input type="hidden" name="opt" value="Photobooth">
 
       <label>Date de l'événement
-        <input name="date" type="date" required>
+        <input name="date" type="date">
       </label>
 
       <label>Ville ou lieu
-        <input name="lieu" required placeholder="Ex. Paris 8e">
+        <input name="lieu" placeholder="Ex. Paris 8e">
       </label>
 
       <label class="full">Type d'événement
@@ -218,15 +214,13 @@
       </label>
 
       <label class="full">Votre e-mail
-        <input name="mail" type="email" required autocomplete="email" placeholder="nom@exemple.fr">
+        <input name="mail" type="email" autocomplete="email" placeholder="nom@exemple.fr">
       </label>
 
       <div class="full">
-        <button class="btn" type="submit">Vérifier ma date</button>
-        <p class="rgpd">Réponse sous 24 h, sans engagement. Vos données servent uniquement à vous répondre (<a href="../mentions-legales/">mentions légales</a>).</p>
+        <button class="btn" type="submit">Continuer ma demande</button>
+        <p class="rgpd">Encore quelques précisions à l'étape suivante, puis votre devis sous 24 h, sans engagement.</p>
       </div>
-
-      <p class="ok full" id="ok" role="status" aria-live="polite"></p>
     </form>
   </div>
 </div>
@@ -234,8 +228,8 @@
 <!-- Ce qui est inclus -->
 <section id="inclus">
   <div class="wrap">
-    <h2>Tout est inclus dans la location</h2>
-    <p class="lead">Le tarif comprend l'essentiel : le photobooth arrive prêt à l'emploi, reste en place toute la soirée, et vos invités n'ont plus qu'à se placer devant l'objectif.</p>
+    <h2>Ce que comprend la location</h2>
+    <p class="lead">À partir de 400 €, la location comprend la borne pour toute la soirée, les impressions illimitées, les cadres personnalisés et la galerie en ligne. La livraison et l'installation s'ajoutent selon le lieu.</p>
     <div class="atouts">
       <div class="atout">
         <h3>Tirages illimités</h3>
@@ -254,12 +248,12 @@
         <p>Bandelettes façon photomaton (15 x 5 cm) ou tirages plus grands (15 x 10 cm) : plusieurs cadres créés pour s'adapter à plusieurs dispositions d'images, selon vos envies.</p>
       </div>
       <div class="atout">
-        <h3>Livraison et installation</h3>
-        <p>Livraison, installation et reprise de la borne comprises en Île-de-France.</p>
+        <h3>Fabriquée en France</h3>
+        <p>Une borne au design soigné, fabriquée par des artisans français avec des matériaux haut de gamme, qui trouve sa place dans un château comme dans une réception d'entreprise.</p>
       </div>
       <div class="atout">
         <h3>Prête avant vos invités</h3>
-        <p>Nous installons et testons la borne avant l'arrivée des premiers invités. En cas de souci technique, nous intervenons rapidement avec du matériel de secours.</p>
+        <p>Lorsque nous assurons l'installation, la borne est montée et testée avant l'arrivée des premiers invités. En cas de souci technique, nous intervenons rapidement avec du matériel de secours.</p>
       </div>
     </div>
   </div>
@@ -279,9 +273,9 @@
           <li>Cadre personnalisé (prénoms, date ou logo)</li>
           <li>Plusieurs formats d'impression au choix</li>
           <li>Galerie numérique le lendemain : originaux, impressions et GIFs</li>
-          <li>Livraison, installation et reprise en Île-de-France</li>
+          <li>Borne design, fabriquée en France par des artisans</li>
         </ul>
-        <a class="btn" href="#reserver" style="margin-top:22px">Vérifier ma date</a>
+        <a class="btn" href="#reserver" style="margin-top:22px">Demander un devis</a>
       </div>
       <div class="pack">
         <h3>Avant de réserver</h3>
@@ -290,7 +284,7 @@
           <li><b>Électricité :</b> une prise 220 V à proximité.</li>
           <li><b>Installation :</b> 30 minutes, avant l'arrivée des invités.</li>
           <li><b>Imprévu :</b> du matériel de secours est toujours prévu.</li>
-          <li><b>Hors Île-de-France :</b> frais de déplacement indiqués sur devis.</li>
+          <li><b>Livraison et installation :</b> en supplément, selon le lieu, indiquées sur le devis.</li>
         </ul>
       </div>
     </div>
@@ -325,7 +319,7 @@
     <div class="faq">
       <details>
         <summary>Combien de temps dure la location du photobooth ?</summary>
-        <p>Le photobooth reste à disposition de vos invités toute la soirée, sans décompte d'heures. Nous l'installons avant l'arrivée des invités et le reprenons à la fin de l'événement.</p>
+        <p>Le photobooth reste à disposition de vos invités toute la soirée, sans décompte d'heures.</p>
       </details>
       <details>
         <summary>Combien de tirages sont inclus ?</summary>
@@ -348,8 +342,8 @@
         <p>Les conditions d'annulation et de report sont indiquées sur le devis, que vous recevez et validez avant tout engagement.</p>
       </details>
       <details>
-        <summary>Livrez-vous le photobooth en dehors de l'Île-de-France ?</summary>
-        <p>Oui. La livraison, l'installation et la reprise sont comprises à Paris et en Île-de-France. Au-delà, des frais de déplacement s'ajoutent selon la distance : ils sont indiqués clairement sur le devis.</p>
+        <summary>La livraison et l'installation sont-elles comprises ?</summary>
+        <p>Non. Le tarif à partir de 400 € couvre la location de la borne, les impressions illimitées, les cadres personnalisés et la galerie en ligne. La livraison, l'installation et la reprise s'ajoutent selon le lieu de l'événement, à Paris, en Île-de-France comme ailleurs en France : leur montant est indiqué clairement sur le devis.</p>
       </details>
       <details>
         <summary>De quoi a-t-on besoin sur place ?</summary>
@@ -365,7 +359,7 @@
     <h2>Votre date est-elle encore libre ?</h2>
     <p class="lead">Indiquez-nous la date et la ville : nous vous confirmons la disponibilité du photobooth sous 24 heures.</p>
     <div class="hero-btns">
-      <a class="btn" href="#reserver">Vérifier ma date</a>
+      <a class="btn" href="#reserver">Demander un devis</a>
       <a class="btn-outline" href="tel:+33681334283">06 81 33 42 83</a>
     </div>
   </div>
@@ -388,7 +382,7 @@
 
 <!-- Scripts JavaScript natifs -->
 <script src="../js/header.js?v=20261123"></script>
-<script src="../js/script.js?v=20261124"></script>
+<script src="../js/script.js?v=20261221"></script>
 <script src="../js/sous-menu.js?v=20261123"></script>
 <script src="../js/lightbox.js?v=20261123"></script>
 <script src="../js/avis-google.js?v=20261221"></script>

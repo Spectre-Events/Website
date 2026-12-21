@@ -79,10 +79,42 @@ if (formulaire && new URLSearchParams(location.search).get('type') === 'entrepri
     'autre': 'Autre'
   };
 
-  const typeParam = getVal('type').toLowerCase();
+  const typeBrut = getVal('type');
+  const typeParam = typeBrut.toLowerCase();
   const typeChoisi = document.getElementById('type');
   if (typeChoisi && correspondancesType[typeParam]) {
     typeChoisi.value = correspondancesType[typeParam];
+  } else if (typeChoisi && Array.from(typeChoisi.options).some(o => o.text === typeBrut)) {
+    // Libellé exact venant du formulaire court de la page borne photo
+    typeChoisi.value = typeBrut;
+  }
+
+  // Date et e-mail : transmis uniquement par sessionStorage (jamais dans l'adresse)
+  if (!depuisUrl && backup) {
+    const champDate = formulaire.querySelector('input[name="date"]');
+    if (champDate && backup.date) champDate.value = String(backup.date);
+    const champMail = formulaire.querySelector('input[name="mail"]');
+    if (champMail && backup.mail) champMail.value = String(backup.mail);
+  }
+
+  // Arrivée depuis le formulaire court de la page borne photo
+  if (!depuisUrl && backup && backup.origine === 'photobooth') {
+    const demande = document.createElement('input');
+    demande.type = 'hidden';
+    demande.name = 'demande';
+    demande.value = 'Photobooth';
+    formulaire.appendChild(demande);
+    const intro = document.querySelector('#contact .lead');
+    if (intro) {
+      intro.textContent = 'Merci ! Nous avons repris vos premières réponses. Complétez votre nom et, si vous le pouvez, le nombre d\'invités et vos horaires : nous vous envoyons votre devis photobooth sous 24 h.';
+    }
+    const champNom = formulaire.querySelector('input[name="nom"]');
+    if (champNom) {
+      window.addEventListener('load', () => {
+        formulaire.scrollIntoView({ block: 'start' });
+        champNom.focus({ preventScroll: true });
+      });
+    }
   }
 
   const invitesParam = getVal('invites');
@@ -110,6 +142,27 @@ if (formulaire && new URLSearchParams(location.search).get('type') === 'entrepri
   const champMsg = formulaire.querySelector('textarea[name="msg"]');
   if (champMsg && msgParam) champMsg.value = msgParam;
 })();
+
+// 3 bis) Formulaire court (page borne photo) : les réponses sont gardées dans
+// sessionStorage, puis le formulaire de devis complet s'ouvre déjà rempli
+const formulaireRapide = document.getElementById('f-rapide');
+if (formulaireRapide) {
+  formulaireRapide.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const d = new FormData(formulaireRapide);
+    const reponses = { origine: 'photobooth', opt: d.get('opt') || 'Photobooth' };
+    ['date', 'lieu', 'type', 'mail'].forEach(cle => {
+      const valeur = (d.get(cle) || '').trim();
+      if (valeur) reponses[cle] = valeur;
+    });
+    try {
+      sessionStorage.setItem('spectre_config_prefill', JSON.stringify(reponses));
+    } catch (err) {
+      // Stockage indisponible : le formulaire complet s'ouvre vide
+    }
+    location.href = formulaireRapide.getAttribute('action');
+  });
+}
 
 // 4) Soumission asynchrone du formulaire avec Web3Forms
 if (formulaire) {
