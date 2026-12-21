@@ -2231,6 +2231,17 @@ dialog.lightbox::backdrop {
 .defile-serie img[src*="pink-mobility"] {
   height: 46px;
 }
+/* Impulsa : logo court, un peu plus grand ; Avanti : texte épais, un peu plus petit */
+.defile-serie img[src*="impulsa"] {
+  height: 40px;
+}
+.defile-serie img[src*="avanti-holding"] {
+  height: 28px;
+}
+/* Logo AMA : lettres fines et hautes, un peu plus grand pour rester lisible */
+.defile-serie img[src*="ama-paris"] {
+  height: 46px;
+}
 
 /* Tableaux de formules sur téléphone : une fiche par formule, le tarif reste visible */
 @media (max-width: 760px) {

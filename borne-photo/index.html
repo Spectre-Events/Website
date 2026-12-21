@@ -6,15 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Consentement cookies et Google Tag Manager (chargé seulement après accord) -->
 <script src="/js/consentement.js?v=20261123c"></script>
-<meta name="description" content="Location de photobooth vintage dès 400 € à Paris et en Île-de-France : borne photo design fabriquée en France, impressions illimitées toute la soirée, cadres personnalisés, galerie en ligne le lendemain.">
+<meta name="description" content="Location de photobooth vintage à Paris et en Île-de-France dès 400 € : borne fabriquée en France, tirages illimités, cadres personnalisés, galerie en ligne.">
 <meta name="author" content="Maxime & Andéol — Spectre Events">
-<title>Location photobooth vintage dès 400 € – Île-de-France | Spectre Events</title>
+<title>Location photobooth vintage à Paris dès 400 € | Spectre Events</title>
 
 <!-- Optimisation SEO & Réseaux Sociaux (Open Graph & Twitter Cards) -->
 <link rel="canonical" href="https://spectre-events.fr/borne-photo/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://spectre-events.fr/borne-photo/">
-<meta property="og:title" content="Location photobooth vintage dès 400 € – Île-de-France">
+<meta property="og:title" content="Location photobooth vintage à Paris dès 400 €">
 <meta property="og:description" content="Photobooth vintage design, fabriqué en France par des artisans, pour votre mariage, soirée d'entreprise ou anniversaire : impressions illimitées, cadres personnalisés, galerie en ligne le lendemain.">
 <meta property="og:image" content="https://spectre-events.fr/images/photographie/photobooth.webp">
 <meta property="og:locale" content="fr_FR">
@@ -25,7 +25,7 @@
 <!-- Feuille de style du site -->
 <link rel="preload" href="../fonts/dm-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../images/photographie/photobooth.webp" as="image" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="../css/style.css?v=20261221m">
+<link rel="stylesheet" href="../css/style.css?v=20261221o">
 
 <!-- Favicons -->
 <link rel="icon" href="../images/favicon-32x32.png" sizes="32x32" type="image/png">
@@ -35,22 +35,50 @@
 {
   "@context": "https://schema.org",
   "@type": "Service",
+  "@id": "https://spectre-events.fr/borne-photo/#service",
   "name": "Location de photobooth et borne photo vintage",
+  "serviceType": "Location de photobooth (borne photo, photomaton)",
+  "url": "https://spectre-events.fr/borne-photo/",
+  "image": [
+    "https://spectre-events.fr/images/photographie/photobooth.webp",
+    "https://spectre-events.fr/images/photographie/borne-1.webp",
+    "https://spectre-events.fr/images/photographie/borne-2.webp"
+  ],
   "provider": {
     "@type": "EntertainmentBusiness",
+    "@id": "https://spectre-events.fr/#organization",
     "name": "Spectre Events",
     "url": "https://spectre-events.fr/",
     "telephone": "+33681334283",
     "email": "contact@spectre-events.fr"
   },
-  "areaServed": ["Paris", "Île-de-France"],
+  "areaServed": [
+    { "@type": "City", "name": "Paris" },
+    { "@type": "AdministrativeArea", "name": "Île-de-France" }
+  ],
   "description": "Location de photobooth (borne photo, photomaton) vintage et design, fabriqué en France par des artisans avec des composants haut de gamme, pour les mariages, soirées d'entreprise et anniversaires : impressions illimitées toute la soirée sur papier photo, cadres personnalisés et galerie en ligne le lendemain. Livraison et installation en supplément, selon le lieu.",
   "offers": {
     "@type": "Offer",
-    "price": "400",
+    "url": "https://spectre-events.fr/borne-photo/",
     "priceCurrency": "EUR",
+    "priceSpecification": {
+      "@type": "PriceSpecification",
+      "minPrice": 400,
+      "priceCurrency": "EUR"
+    },
     "description": "Location de photobooth vintage à partir de 400 € : borne présente toute la soirée, impressions illimitées, cadres personnalisés et galerie en ligne. Livraison et installation en supplément."
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://spectre-events.fr/" },
+    { "@type": "ListItem", "position": 2, "name": "Photographie", "item": "https://spectre-events.fr/photographie/" },
+    { "@type": "ListItem", "position": 3, "name": "Borne photo", "item": "https://spectre-events.fr/borne-photo/" }
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -182,7 +210,7 @@
 <!-- Accroche : titre, introduction et formulaire court visible dès l'arrivée -->
 <div class="hero hero-page hero-photo hero-borne hero-reserver" id="reserver">
   <div class="wrap">
-    <h1>Location photobooth &amp; borne photo vintage en Île-de-France</h1>
+    <h1>Location photobooth &amp; borne photo vintage à Paris</h1>
     <div class="hero-intro">
       <p>Photobooth, photomaton, borne photo : tous ces noms désignent la même chose. Chez Spectre Events, nous en louons plusieurs, au look vintage et élégant, pour les mariages, les soirées d'entreprise et les anniversaires à Paris et en Île-de-France.</p>
       <p>Dès 400 €, une borne photo au design soigné, fabriquée à la main en France : cadres à vos couleurs, impressions illimitées et galerie en ligne livrée dès le lendemain.</p>
@@ -326,7 +354,7 @@
       </details>
       <details>
         <summary>Pour quels événements peut-on louer le photobooth ?</summary>
-        <p>Mariages, soirées d'entreprise, séminaires, anniversaires et soirées privées. Le cadre imprimé s'adapte à chaque occasion : prénoms et date pour un mariage, logo pour une entreprise, thème de la soirée pour un anniversaire.</p>
+        <p><a href="../mariages/">Mariages</a>, <a href="../entreprises/">soirées d'entreprise</a>, séminaires, anniversaires et <a href="../soirees-privees/">soirées privées</a>. Le cadre imprimé s'adapte à chaque occasion : prénoms et date pour un mariage, logo pour une entreprise, thème de la soirée pour un anniversaire.</p>
       </details>
       <details>
         <summary>Comment réserver et faut-il verser un acompte ?</summary>
