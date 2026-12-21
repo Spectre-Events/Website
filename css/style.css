@@ -853,11 +853,12 @@ section h2::after {
   overflow: hidden;
   margin: 0 -8px;
   padding: 4px 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-          mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
 }
 .g-piste {
   display: flex;
+  padding-left: 48px;
   width: max-content;
   transition: transform .8s cubic-bezier(.65, 0, .35, 1);
 }
@@ -880,6 +881,7 @@ section h2::after {
 @media (prefers-reduced-motion: reduce) {
   .g-piste { transition: none; }
   .g-serie-copie, .g-copie { display: none; }
+  .g-piste { padding-left: 0; }
   .g-defile {
     overflow-x: auto;
     -webkit-mask-image: none;
