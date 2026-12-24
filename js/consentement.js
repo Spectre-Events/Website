@@ -10,8 +10,12 @@
 // ==============================================================================
 (function () {
   var GTM_ID = 'GTM-K2ZPHMLF';
+  // Premier compte Google Ads : formulaires et clics de contact
   var ADS_ID = 'AW-18539109415';
   var ADS_CONVERSION = 'AW-18539109415/kR_nCPGd5L0dEKe4kYhF'; // « Envoi de formulaire de lead »
+  // Second compte Google Ads : formulaires envoyés uniquement
+  var ADS_ID_2 = 'AW-18653248623';
+  var ADS_CONVERSION_2 = 'AW-18653248623/zTEBCM-uitQdEO_4x75F'; // « Envoi du formulaire »
   var CLE = 'spectre_cookies';
   var DUREE = 182 * 24 * 60 * 60 * 1000; // 6 mois
 
@@ -62,20 +66,29 @@
     ads.src = 'https://www.googletagmanager.com/gtag/js?id=' + ADS_ID;
     document.head.appendChild(ads);
     gtag('config', ADS_ID);
+    gtag('config', ADS_ID_2);
   }
 
-  // Conversion Google Ads (code fourni par Google Ads). Sans accord aux cookies,
+  // Conversions Google Ads (codes fournis par Google Ads). Sans accord aux cookies,
   // la balise n'est pas chargée : l'appel reste sans effet.
+  function convertirPremierCompte() {
+    gtag('event', 'conversion', {
+      send_to: ADS_CONVERSION,
+      value: 1.0,
+      currency: 'EUR'
+    });
+  }
+
+  // Appelée par js/script.js une fois qu'un formulaire est bien envoyé
   window.gtag_report_conversion = function (url) {
     var callback = function () {
       if (typeof url !== 'undefined') {
         window.location = url;
       }
     };
+    convertirPremierCompte();
     gtag('event', 'conversion', {
-      send_to: ADS_CONVERSION,
-      value: 1.0,
-      currency: 'EUR',
+      send_to: ADS_CONVERSION_2,
       event_callback: callback
     });
     return false;
@@ -131,9 +144,9 @@
         afficherBandeau();
         return;
       }
-      // Clic sur un numéro de téléphone, une adresse e-mail ou WhatsApp : conversion Google Ads
+      // Clic sur un numéro de téléphone, une adresse e-mail ou WhatsApp : conversion du premier compte
       var contact = e.target.closest('a[href^="tel:"], a[href^="mailto:"], a[href*="wa.me/"], a[href*="api.whatsapp.com"]');
-      if (contact) { window.gtag_report_conversion(); }
+      if (contact) { convertirPremierCompte(); }
     });
   }
   if (document.readyState === 'loading') {
