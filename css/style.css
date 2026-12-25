@@ -2487,7 +2487,7 @@ dialog.lightbox::backdrop {
   }
 }
 
-/* Options (photocall, arche de ballons, malle) sous le tarif */
+/* Options (photocall, arche de ballons, malle, borne à vos couleurs) sous le tarif */
 .options-borne {
   margin-top: 44px;
   padding-top: 25px;
@@ -2498,7 +2498,7 @@ dialog.lightbox::backdrop {
 }
 .options-borne dl {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px clamp(24px, 4vw, 50px);
   margin: 18px 0 0;
 }
