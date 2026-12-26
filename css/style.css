@@ -269,7 +269,7 @@ header.top nav a:hover {
 .hero.hero-salle {
   background-image:
     linear-gradient(90deg, rgba(30, 28, 36, .92) 0%, rgba(30, 28, 36, .8) 50%, rgba(30, 28, 36, .55) 100%),
-    url("../images/salle-1.webp");
+    url("../images/salle-1-1600.webp");
 }
 .hero.hero-floue {
   --hero-cadrage: right center;
@@ -443,13 +443,12 @@ header.top nav .sub a:hover {
   color: var(--signal);
 }
 
-.hero.hero-braise{background-image:radial-gradient(ellipse 60% 90% at 88% 115%,rgba(192,86,47,.42),transparent 70%),linear-gradient(rgba(var(--paper-rgb),.035) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--paper-rgb),.035) 1px,transparent 1px)}
 .hero.hero-braise h1{max-width:16ch}
 .traiteur section h2::after{background:var(--braise)}
 .traiteur .evt{border-top-color:var(--braise)}
 .traiteur .evt .tag{color:var(--braise)}
 .traiteur .gallery{margin-top:44px}
-.traiteur .photo,.traiteur .gallery img{background:var(--bg-alt)}
+.traiteur .gallery img{background:var(--bg-alt)}
 .dark{background:var(--acc);color:var(--paper);border-top:0}
 .dark h2{color:var(--paper)}
 .dark .lead{color:rgba(var(--paper-rgb),.7)}
@@ -590,9 +589,6 @@ section h2::after {
 /* ==========================================================================
    8) PHOTOGRAPHIE & PHOTOBOOTH
    ========================================================================== */
-#photographie {
-  background: var(--bg-alt);
-}
 .packs {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -637,101 +633,12 @@ section h2::after {
   background: var(--acc);
   color: var(--paper);
 }
-#location h1,
-#location h2 {
+#location h1 {
   color: var(--paper);
 }
 #location .lead {
   color: rgba(var(--paper-rgb), .68);
 }
-
-/* En-tête du tableau de location */
-.rental-head {
-  display: grid;
-  grid-template-columns: 34px minmax(170px, .8fr) minmax(0, 2fr) max-content;
-  column-gap: 24px;
-  align-items: end;
-  max-width: 1080px;
-  margin: 0;
-  padding: 0 0 12px;
-  color: rgba(var(--paper-rgb), .55);
-  font-size: .68rem;
-  font-weight: 700;
-  letter-spacing: .11em;
-  text-transform: uppercase;
-}
-.rental-head span:nth-child(2) {
-  grid-column: 2;
-}
-.rental-head span:nth-child(3) {
-  grid-column: 3;
-}
-.rental-head span:nth-child(4) {
-  grid-column: 4;
-  justify-self: end;
-}
-
-/* Liste du matériel : la liste reste verticale, chaque ligne est une grille */
-.timeline {
-  display: block;
-  width: 100%;
-  max-width: 1080px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: rental;
-}
-.timeline li {
-  display: grid;
-  grid-template-columns: 34px minmax(170px, .8fr) minmax(0, 2fr) max-content;
-  align-items: start;
-  gap: 0 24px;
-  padding: 22px 0 24px;
-  border-top: 1px solid rgba(var(--paper-rgb), .18);
-  counter-increment: rental;
-}
-.timeline li::before {
-  grid-column: 1;
-  grid-row: 1;
-  padding-top: 4px;
-  color: var(--signal);
-  content: counter(rental, decimal-leading-zero);
-  font-size: .68rem;
-  font-weight: 700;
-  letter-spacing: .08em;
-}
-.timeline b {
-  grid-column: 2;
-  grid-row: 1;
-  margin: 0;
-  color: var(--paper);
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: -.02em;
-  line-height: 1.5;
-}
-.timeline span {
-  grid-column: 3;
-  grid-row: 1;
-  max-width: none;
-  color: rgba(var(--paper-rgb), .68);
-  font-size: .88rem;
-  line-height: 1.7;
-}
-.timeline em {
-  grid-column: 4;
-  grid-row: 1;
-  justify-self: end;
-  padding: 0;
-  color: var(--signal);
-  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
-  font-style: normal;
-  font-weight: 700;
-  letter-spacing: -.06em;
-  line-height: 1.25;
-  white-space: nowrap;
-}
-
 
 /* ==========================================================================
    10) TÉMOIGNAGES & AVIS CLIENTS
@@ -1266,8 +1173,7 @@ header.top nav a.nav-cta:hover {
   padding-top: 20px;
   border-top: 2px solid var(--acc);
 }
-.atout h3,
-.atout h4 {
+.atout h3 {
   margin: 0 0 12px;
   font-size: 1.15rem;
   letter-spacing: -.03em;
@@ -1519,10 +1425,6 @@ header.top nav a.nav-cta:hover {
     margin-bottom: 28px;
   }
 
-  /* Les <br> de la section contact ne doivent pas créer de trous dans la grille */
-  .contact .wrap > br {
-    display: none;
-  }
 
   /* 16px minimum dans les champs : évite le zoom automatique d'iPhone au clic */
   input,
@@ -1539,19 +1441,19 @@ header.top nav a.nav-cta:hover {
   .hero.hero-salle {
     background-image:
       linear-gradient(rgba(30, 28, 36, .8), rgba(30, 28, 36, .88)),
-      url("../images/salle-1.webp");
+      url("../images/salle-1-mobile.webp");
   }
   .hero.hero-floue {
     --hero-cadrage: 70% center;
     background-image:
       linear-gradient(rgba(30, 28, 36, .8), rgba(30, 28, 36, .88)),
-      url("../images/photo-floue.webp");
+      url("../images/photo-floue-mobile.webp");
   }
   .hero.hero-borne {
     --hero-cadrage: 65% center;
     background-image:
       linear-gradient(rgba(30, 28, 36, .82), rgba(30, 28, 36, .9)),
-      url("../images/photographie/photobooth.webp");
+      url("../images/photographie/photobooth-mobile.webp");
   }
   .hero h1 {
     max-width: 13ch;
@@ -1644,42 +1546,6 @@ header.top nav a.nav-cta:hover {
   #location .lead {
     margin-bottom: 30px;
   }
-  .rental-head {
-    grid-template-columns: 28px minmax(0, 1fr) max-content;
-    column-gap: 12px;
-    font-size: .62rem;
-  }
-  .rental-head span:nth-child(3) {
-    display: none;
-  }
-  .rental-head span:nth-child(4) {
-    grid-column: 3;
-  }
-  .timeline li {
-    grid-template-columns: 28px minmax(0, 1fr) max-content;
-    column-gap: 12px;
-    row-gap: 7px;
-    padding: 19px 0 21px;
-  }
-  .timeline li::before {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-  }
-  .timeline b {
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .timeline span {
-    grid-column: 2 / 4;
-    grid-row: 2;
-    padding-right: 2px;
-    font-size: .84rem;
-  }
-  .timeline em {
-    grid-column: 3;
-    grid-row: 1;
-    font-size: 1.35rem;
-  }
   .tabs.js .tablist {
     gap: 4px 22px;
   }
@@ -1706,8 +1572,7 @@ header.top nav a.nav-cta:hover {
     grid-column: 1 / -1;
     grid-row: auto;
   }
-  .gallery img.photo-main,
-  .gallery .photo-main img {
+  .gallery img.photo-main {
     aspect-ratio: 4 / 3;
   }
   .traiteur .gallery {
@@ -1923,15 +1788,6 @@ dialog.lightbox::backdrop {
 /* ==========================================================================
    18) TABLEAU COMPARATIF DES OFFRES & BLOC FONDATEURS E-E-A-T (SEO / GEO)
    ========================================================================== */
-.hero-kicker {
-  display: inline-block;
-  margin-bottom: 14px;
-  color: var(--signal);
-  font-size: .78rem;
-  font-weight: 700;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-}
 .offres-table-wrap {
   margin-top: 40px;
   overflow-x: auto;
@@ -1999,173 +1855,7 @@ dialog.lightbox::backdrop {
 
 
 /* ==========================================================================
-   19) CONFIGURATEUR INTERACTIF SON, LUMIÈRE & BUDGET
-   ========================================================================== */
-.config-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
-  gap: clamp(28px, 4vw, 56px);
-  align-items: start;
-  margin-top: 40px;
-}
-.config-form {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-.config-step {
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
-}
-.config-step h2 {
-  font-size: 1.15rem;
-  letter-spacing: -.025em;
-  margin-bottom: 14px;
-}
-.config-step h2::after {
-  display: none;
-}
-.choice-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-.choice-pill {
-  position: relative;
-  display: block;
-  cursor: pointer;
-}
-.choice-pill input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-  min-height: 0;
-  margin: 0;
-}
-.choice-card {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-height: 100%;
-  padding: 14px 16px;
-  border: 1px solid var(--line-field);
-  border-radius: 2px;
-  background: var(--card);
-  transition: border-color .16s ease, background-color .16s ease;
-}
-.choice-card b {
-  color: var(--ink);
-  font-size: .95rem;
-  line-height: 1.3;
-}
-.choice-card span {
-  color: var(--mute);
-  font-size: .82rem;
-  font-weight: 400;
-  line-height: 1.45;
-}
-.choice-pill input:checked + .choice-card {
-  border-color: var(--acc);
-  background: var(--bg-alt);
-  box-shadow: inset 3px 0 0 var(--gold);
-}
-.choice-pill input:focus-visible + .choice-card {
-  outline: 3px solid var(--gold);
-  outline-offset: 2px;
-}
-.config-result {
-  position: sticky;
-  top: 96px;
-  padding: 28px;
-  background: var(--acc);
-  color: var(--paper);
-  border-top: 3px solid var(--signal);
-}
-.config-kicker {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--signal);
-  font-size: .72rem;
-  font-weight: 700;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-}
-.config-result h3 {
-  color: var(--paper);
-  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
-  margin-bottom: 10px;
-}
-.config-budget {
-  margin: 0 0 18px;
-  color: var(--signal);
-  font-size: clamp(1.45rem, 2.4vw, 2rem);
-  font-weight: 700;
-  letter-spacing: -.04em;
-  line-height: 1.2;
-}
-.config-note {
-  margin: 0 0 18px;
-  color: rgba(var(--paper-rgb), .78);
-  font-size: .9rem;
-  line-height: 1.6;
-}
-.config-list {
-  margin: 0 0 20px;
-  padding: 16px 0 0 18px;
-  border-top: 1px solid rgba(var(--paper-rgb), .18);
-  color: rgba(var(--paper-rgb), .9);
-  font-size: .9rem;
-}
-.config-list li {
-  margin-bottom: 7px;
-}
-.config-advice {
-  margin: 0 0 22px;
-  padding: 12px 14px;
-  background: rgba(var(--paper-rgb), .06);
-  border-left: 3px solid var(--signal);
-  color: rgba(var(--paper-rgb), .86);
-  font-size: .85rem;
-  line-height: 1.55;
-}
-.config-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.config-actions .btn,
-.config-actions .btn-outline {
-  width: 100%;
-  max-width: none;
-  text-align: center;
-}
-.config-copy-status {
-  min-height: 1.2em;
-  margin: 8px 0 0;
-  color: var(--signal);
-  font-size: .8rem;
-  text-align: center;
-}
-
-@media (max-width: 900px) {
-  .config-grid {
-    grid-template-columns: 1fr;
-  }
-  .config-result {
-    position: static;
-  }
-}
-@media (max-width: 560px) {
-  .choice-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-
-/* ==========================================================================
    RÉFÉRENCES ENTREPRISES : noms des clients en bandeau
-   (pour afficher les logos, remplacer chaque nom par <img src="…" alt="Nom">)
    ========================================================================== */
 .refs-titre {
   margin: 0 0 14px;
@@ -2192,70 +1882,6 @@ dialog.lightbox::backdrop {
   font-weight: 700;
   letter-spacing: -.03em;
   opacity: .72;
-}
-.references img {
-  display: block;
-  height: 34px;
-  width: auto;
-  filter: grayscale(1);
-}
-
-/* Bandeau de logos qui défile (page Entreprises) */
-.defile {
-  overflow: hidden;
-  margin-top: 36px;
-  padding: 26px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-          mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-}
-.defile-piste {
-  display: flex;
-  width: max-content;
-  animation: defile 28s linear infinite;
-}
-.defile:hover .defile-piste {
-  animation-play-state: paused;
-}
-.defile-serie {
-  display: flex;
-  align-items: center;
-  gap: 72px;
-  margin: 0;
-  padding: 0 36px;
-  list-style: none;
-}
-.defile-serie li {
-  flex: none;
-}
-.defile-serie img {
-  display: block;
-  height: 34px;
-  width: auto;
-  filter: brightness(0);
-  opacity: .7;
-}
-@keyframes defile {
-  to { transform: translateX(-50%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .defile-piste { animation: none; }
-}
-/* Le logo Pink est carré : un peu plus haut pour un poids visuel équivalent */
-.defile-serie img[src*="pink-mobility"] {
-  height: 46px;
-}
-/* Impulsa : logo court, un peu plus grand ; Avanti : texte épais, un peu plus petit */
-.defile-serie img[src*="impulsa"] {
-  height: 40px;
-}
-.defile-serie img[src*="avanti-holding"] {
-  height: 28px;
-}
-/* Logo AMA : lettres fines et hautes, un peu plus grand pour rester lisible */
-.defile-serie img[src*="ama-paris"] {
-  height: 46px;
 }
 
 /* Tableaux de formules sur téléphone : une fiche par formule, le tarif reste visible */
@@ -2341,7 +1967,7 @@ dialog.lightbox::backdrop {
 }
 
 /* Traiteur : photo floutée du barbecue en fond du haut de page.
-   Placée après .hero-braise pour la remplacer (même niveau de priorité). */
+   */
 .hero.hero-barbecue {
   background-color: var(--acc);
   background-image:
@@ -2355,7 +1981,7 @@ dialog.lightbox::backdrop {
   .hero.hero-barbecue {
     background-image:
       linear-gradient(rgba(30, 28, 36, .8), rgba(30, 28, 36, .88)),
-      url("../images/traiteur/barbecue.webp");
+      url("../images/traiteur/barbecue-mobile.webp");
     background-position: center, 70% center;
   }
 }
@@ -2377,311 +2003,6 @@ dialog.lightbox::backdrop {
   }
 }
 
-
-/* ==========================================================================
-   PAGE BORNE PHOTO : formulaire court dans l'accueil et bouton d'appel mobile
-   ========================================================================== */
-.hero-reserver .wrap {
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  grid-template-areas:
-    "titre form"
-    "texte form";
-  grid-template-rows: auto 1fr;
-  align-items: start;
-  gap: 0 clamp(32px, 5vw, 72px);
-}
-.hero.hero-reserver h1 {
-  grid-area: titre;
-  max-width: 16ch;
-  font-size: clamp(2.3rem, 4.4vw, 3.8rem);
-}
-.hero-intro {
-  grid-area: texte;
-}
-.hero.hero-reserver .hero-intro p {
-  margin: 24px 0 0;
-}
-.form-rapide {
-  grid-area: form;
-  gap: 14px;
-  padding: clamp(20px, 3vw, 28px);
-  border-radius: 16px;
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, .28);
-}
-.hero .form-rapide p {
-  max-width: none;
-  margin: 0;
-  color: var(--ink);
-}
-.form-rapide .ok:empty {
-  display: none;
-}
-.hero .form-rapide .rgpd {
-  margin-top: 10px;
-  color: var(--mute);
-  font-size: .8rem;
-  line-height: 1.4;
-}
-.form-rapide-titre {
-  grid-column: 1 / -1;
-  color: var(--ink);
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -.02em;
-}
-.form-rapide .btn {
-  width: 100%;
-  max-width: none;
-}
-/* Champ piège anti-robots, erreurs sous les champs et message de remerciement */
-.form-rapide .pot {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-.form-rapide .err {
-  display: block;
-  margin-top: 4px;
-  color: #b3261e;
-  font-size: .78rem;
-  font-weight: 400;
-}
-.form-rapide .err:empty {
-  display: none;
-}
-.form-rapide [aria-invalid="true"] {
-  border-color: #b3261e;
-  box-shadow: 0 0 0 1px #b3261e;
-}
-.hero .form-rapide .rgpd {
-  text-align: center;
-}
-.form-rapide .merci {
-  display: grid;
-  gap: 12px;
-}
-.form-rapide .merci[hidden] {
-  display: none;
-}
-.hero .form-rapide .merci-titre {
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -.02em;
-}
-.form-rapide .lien-precis {
-  color: var(--mute);
-  font-size: .85rem;
-  text-align: center;
-}
-@media (max-width: 560px) {
-  .form-rapide {
-    grid-template-columns: 1fr;
-  }
-  .form-rapide label {
-    grid-column: 1 / -1;
-  }
-}
-
-/* Options (photocall, arche de ballons, malle, borne à vos couleurs) sous le tarif */
-.options-borne {
-  margin-top: 44px;
-  padding-top: 25px;
-  border-top: 1px solid rgba(30, 28, 36, .16);
-}
-.options-borne h3 {
-  font-size: 1.45rem;
-}
-.options-borne dl {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px clamp(24px, 4vw, 50px);
-  margin: 18px 0 0;
-}
-.options-borne dt {
-  font-weight: 700;
-}
-.options-borne dd {
-  margin: 6px 0 0;
-  color: var(--ink-list);
-}
-.options-borne > p {
-  margin: 22px 0 0;
-  color: var(--mute);
-  font-size: .9rem;
-}
-@media (max-width: 760px) {
-  .options-borne dl {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Bouton d'appel : visible seulement sur mobile, fixé en bas de l'écran */
-.appel-fixe {
-  display: none;
-}
-@media (max-width: 900px) {
-  .hero-reserver .wrap {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "titre"
-      "texte"
-      "form";
-    grid-template-rows: auto;
-  }
-  .form-rapide {
-    margin-top: 22px;
-  }
-}
-@media (max-width: 760px) {
-  .hero.hero-page.hero-reserver {
-    padding: 28px 0 44px;
-  }
-  .hero.hero-reserver h1 {
-    font-size: clamp(1.9rem, 1rem + 4.6vw, 2.6rem);
-  }
-  .form-rapide {
-    margin-top: 18px;
-  }
-  .appel-fixe {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 40;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 56px;
-    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
-    background: var(--signal);
-    color: var(--acc);
-    font-weight: 700;
-    text-decoration: none;
-    box-shadow: 0 -4px 18px rgba(0, 0, 0, .18);
-  }
-  .appel-fixe svg {
-    width: 20px;
-    height: 20px;
-  }
-  body:has(.appel-fixe) {
-    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
-  }
-}
-
-/* Borne photo : photo à côté du contenu d'une section */
-.avec-photo {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: start;
-  margin-top: 36px;
-}
-.avec-photo.photo-droite {
-  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-}
-.avec-photo .atouts {
-  display: block;
-  margin-top: 0;
-  counter-reset: idee;
-}
-/* Les idées s'enchaînent les unes sous les autres, sans cases */
-.avec-photo .atout {
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  column-gap: 18px;
-  padding: 0;
-  border: 0;
-  counter-increment: idee;
-}
-.avec-photo .atout + .atout {
-  margin-top: 34px;
-}
-.avec-photo .atout::before {
-  content: counter(idee, decimal-leading-zero);
-  grid-row: 1 / 3;
-  padding-top: 3px;
-  color: var(--gold);
-  font-size: .95rem;
-  font-weight: 700;
-  letter-spacing: .04em;
-}
-.avec-photo .atout h3 {
-  margin-bottom: 8px;
-  font-size: 1.3rem;
-}
-.avec-photo .atout p {
-  max-width: 58ch;
-}
-.avec-photo .faq {
-  margin-top: 0;
-}
-.photo-section {
-  position: sticky;
-  top: 104px;
-  margin: 0;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  border-radius: 16px;
-  /* La même photo est peinte en fond du cadre : si le navigateur découvre
-     une fine bande pendant le défilement, on voit la photo, pas la page */
-  background: var(--photo) center / cover no-repeat;
-  box-shadow: 0 2px 6px rgba(30, 28, 36, .1), 0 14px 32px rgba(30, 28, 36, .14);
-}
-/* La photo est zoomée : elle dépasse de 6 % de chaque côté du cadre
-   arrondi, qui la rogne. Aucun liseré ne peut apparaître au défilement. */
-.photo-section img {
-  position: absolute;
-  top: -6%;
-  left: -6%;
-  display: block;
-  width: 112%;
-  height: 112%;
-  max-width: none;
-  object-fit: cover;
-}
-/* Pendant que le texte défile à côté, la photo glisse doucement vers le haut
-   et se rapproche un peu. L'effet suit le défilement de la section (sans
-   minuterie) ; les navigateurs qui ne le gèrent pas gardent la photo fixe. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .avec-photo {
-      view-timeline-name: --defile-photo;
-    }
-    .photo-section img {
-      animation: photo-derive linear both;
-      animation-timeline: --defile-photo;
-      animation-range: cover 10% cover 90%;
-      will-change: transform;
-    }
-  }
-}
-@keyframes photo-derive {
-  from { transform: translateY(4%) scale(1); }
-  to   { transform: translateY(-4%) scale(1.07); }
-}
-@media (max-width: 900px) {
-  .avec-photo,
-  .avec-photo.photo-droite {
-    grid-template-columns: 1fr;
-  }
-  .photo-section {
-    position: relative;
-    top: 0;
-    aspect-ratio: 4 / 3;
-  }
-}
-@media (max-width: 560px) {
-  .avec-photo .atout {
-    grid-template-columns: 34px 1fr;
-    column-gap: 10px;
-  }
-}
 
 /* Accueil : photo des fondateurs sous le titre, à côté du récit */
 .recit-photo {

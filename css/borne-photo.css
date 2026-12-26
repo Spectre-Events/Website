@@ -1,0 +1,307 @@
+/* BORNE-PHOTO.CSS : styles propres à la page Borne photo
+   Chargé après style.css, uniquement sur cette page. */
+
+/* ==========================================================================
+   PAGE BORNE PHOTO : formulaire court dans l'accueil et bouton d'appel mobile
+   ========================================================================== */
+.hero-reserver .wrap {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  grid-template-areas:
+    "titre form"
+    "texte form";
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 0 clamp(32px, 5vw, 72px);
+}
+.hero.hero-reserver h1 {
+  grid-area: titre;
+  max-width: 16ch;
+  font-size: clamp(2.3rem, 4.4vw, 3.8rem);
+}
+.hero-intro {
+  grid-area: texte;
+}
+.hero.hero-reserver .hero-intro p {
+  margin: 24px 0 0;
+}
+.form-rapide {
+  grid-area: form;
+  gap: 14px;
+  padding: clamp(20px, 3vw, 28px);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .28);
+}
+.hero .form-rapide p {
+  max-width: none;
+  margin: 0;
+  color: var(--ink);
+}
+.form-rapide .ok:empty {
+  display: none;
+}
+.hero .form-rapide .rgpd {
+  margin-top: 10px;
+  color: var(--mute);
+  font-size: .8rem;
+  line-height: 1.4;
+}
+.form-rapide-titre {
+  grid-column: 1 / -1;
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.form-rapide .btn {
+  width: 100%;
+  max-width: none;
+}
+/* Champ piège anti-robots, erreurs sous les champs et message de remerciement */
+.form-rapide .pot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.form-rapide .err {
+  display: block;
+  margin-top: 4px;
+  color: #b3261e;
+  font-size: .78rem;
+  font-weight: 400;
+}
+.form-rapide .err:empty {
+  display: none;
+}
+.form-rapide [aria-invalid="true"] {
+  border-color: #b3261e;
+  box-shadow: 0 0 0 1px #b3261e;
+}
+.hero .form-rapide .rgpd {
+  text-align: center;
+}
+.form-rapide .merci {
+  display: grid;
+  gap: 12px;
+}
+.form-rapide .merci[hidden] {
+  display: none;
+}
+.hero .form-rapide .merci-titre {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.form-rapide .lien-precis {
+  color: var(--mute);
+  font-size: .85rem;
+  text-align: center;
+}
+@media (max-width: 560px) {
+  .form-rapide {
+    grid-template-columns: 1fr;
+  }
+  .form-rapide label {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Options (photocall, arche de ballons, malle, borne à vos couleurs) sous le tarif */
+.options-borne {
+  margin-top: 44px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(30, 28, 36, .16);
+}
+.options-borne h3 {
+  font-size: 1.45rem;
+}
+.options-borne dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px clamp(24px, 4vw, 50px);
+  margin: 18px 0 0;
+}
+.options-borne dt {
+  font-weight: 700;
+}
+.options-borne dd {
+  margin: 6px 0 0;
+  color: var(--ink-list);
+}
+.options-borne > p {
+  margin: 22px 0 0;
+  color: var(--mute);
+  font-size: .9rem;
+}
+@media (max-width: 760px) {
+  .options-borne dl {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Bouton d'appel : visible seulement sur mobile, fixé en bas de l'écran */
+.appel-fixe {
+  display: none;
+}
+@media (max-width: 900px) {
+  .hero-reserver .wrap {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "titre"
+      "texte"
+      "form";
+    grid-template-rows: auto;
+  }
+  .form-rapide {
+    margin-top: 22px;
+  }
+}
+@media (max-width: 760px) {
+  .hero.hero-page.hero-reserver {
+    padding: 28px 0 44px;
+  }
+  .hero.hero-reserver h1 {
+    font-size: clamp(1.9rem, 1rem + 4.6vw, 2.6rem);
+  }
+  .form-rapide {
+    margin-top: 18px;
+  }
+  .appel-fixe {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--signal);
+    color: var(--acc);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 -4px 18px rgba(0, 0, 0, .18);
+  }
+  .appel-fixe svg {
+    width: 20px;
+    height: 20px;
+  }
+  body:has(.appel-fixe) {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Borne photo : photo à côté du contenu d'une section */
+.avec-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+  margin-top: 36px;
+}
+.avec-photo.photo-droite {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+}
+.avec-photo .atouts {
+  display: block;
+  margin-top: 0;
+  counter-reset: idee;
+}
+/* Les idées s'enchaînent les unes sous les autres, sans cases */
+.avec-photo .atout {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: 18px;
+  padding: 0;
+  border: 0;
+  counter-increment: idee;
+}
+.avec-photo .atout + .atout {
+  margin-top: 34px;
+}
+.avec-photo .atout::before {
+  content: counter(idee, decimal-leading-zero);
+  grid-row: 1 / 3;
+  padding-top: 3px;
+  color: var(--gold);
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.avec-photo .atout h3 {
+  margin-bottom: 8px;
+  font-size: 1.3rem;
+}
+.avec-photo .atout p {
+  max-width: 58ch;
+}
+.avec-photo .faq {
+  margin-top: 0;
+}
+.photo-section {
+  position: sticky;
+  top: 104px;
+  margin: 0;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 16px;
+  /* La même photo est peinte en fond du cadre : si le navigateur découvre
+     une fine bande pendant le défilement, on voit la photo, pas la page */
+  background: var(--photo) center / cover no-repeat;
+  box-shadow: 0 2px 6px rgba(30, 28, 36, .1), 0 14px 32px rgba(30, 28, 36, .14);
+}
+/* La photo est zoomée : elle dépasse de 6 % de chaque côté du cadre
+   arrondi, qui la rogne. Aucun liseré ne peut apparaître au défilement. */
+.photo-section img {
+  position: absolute;
+  top: -6%;
+  left: -6%;
+  display: block;
+  width: 112%;
+  height: 112%;
+  max-width: none;
+  object-fit: cover;
+}
+/* Pendant que le texte défile à côté, la photo glisse doucement vers le haut
+   et se rapproche un peu. L'effet suit le défilement de la section (sans
+   minuterie) ; les navigateurs qui ne le gèrent pas gardent la photo fixe. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .avec-photo {
+      view-timeline-name: --defile-photo;
+    }
+    .photo-section img {
+      animation: photo-derive linear both;
+      animation-timeline: --defile-photo;
+      animation-range: cover 10% cover 90%;
+      will-change: transform;
+    }
+  }
+}
+@keyframes photo-derive {
+  from { transform: translateY(4%) scale(1); }
+  to   { transform: translateY(-4%) scale(1.07); }
+}
+@media (max-width: 900px) {
+  .avec-photo,
+  .avec-photo.photo-droite {
+    grid-template-columns: 1fr;
+  }
+  .photo-section {
+    position: relative;
+    top: 0;
+    aspect-ratio: 4 / 3;
+  }
+}
+@media (max-width: 560px) {
+  .avec-photo .atout {
+    grid-template-columns: 34px 1fr;
+    column-gap: 10px;
+  }
+}

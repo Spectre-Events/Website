@@ -85,7 +85,7 @@
   function show(i) {
     index = (i + group.length) % group.length;
     var source = group[index];
-    bigImg.src = source.dataset.full || source.currentSrc || source.src;
+    bigImg.src = source.dataset.full || source.src;
     bigImg.alt = source.alt || '';
 
     var count = group.length > 1 ? (index + 1) + ' / ' + group.length : '';
